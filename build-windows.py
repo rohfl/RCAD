@@ -126,8 +126,8 @@ def package(source, qt, redist, output, env):
         binaries = [executable, app / "qtjsapi.dll", *plugins.rglob("*.dll")]
         run(qt / "bin/windeployqt.exe", "--release", "--no-compiler-runtime",
             "--dir", app, "--plugindir", plugins, *binaries, env=env)
-        # Required by the CI smoke test. Normal launches use qwindows.dll.
         (plugins / "platforms/qwindows.dll").stat()
+        # The packaged smoke test runs with the offscreen platform plugin.
         shutil.copyfile(qt / "plugins/platforms/qoffscreen.dll", plugins / "platforms/qoffscreen.dll")
         for library in redist.glob("*.dll"):
             shutil.copyfile(library, app / library.name)

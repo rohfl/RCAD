@@ -2,12 +2,47 @@
 
 RCad is a desktop app for 2D drafting and DXF drawings. It is a fork of QCAD Community Edition with a local MCP integration for Codex. The application can inspect layers and geometry, measure lines and circles, add shapes, and move entities in the active drawing. Edits appear in RCad’s undo history.
 
-## Run RCad
+## Build and run RCad
 
-| Platform | Application |
-| --- | --- |
-| Apple Silicon macOS | Open `dist/RCad.app` in Finder. |
-| Windows x64 | Extract `dist/RCad-windows-x64.zip` and open `RCad.exe` inside the extracted folder. Keep the other files alongside it. |
+Clone the repository and run the build for your platform from the project directory.
+
+```sh
+git clone https://github.com/rohfl/RCAD.git RCad
+cd RCad
+```
+
+On both platforms, the build fetches the QCAD source revisions pinned in [upstream.json](upstream.json) into the project's `.build/` directory. The packaged app goes in `dist/`. Git ignores both directories.
+
+### Windows x64
+
+Install Visual Studio 2022 Build Tools with **Desktop development with C++**, the MSVC x64 toolset and redistributable build files, and a Windows SDK. Install Git, Python 3.12 or later, CMake, and Ninja. Install the **Qt 6.12.1 MSVC 2022 64-bit** kit with Qt 5 Compatibility. The kit includes Qt Tools, which supplies Qt Help and Qt UI Tools. [Qt kit downloads](https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121_msvc2022_64/qt.qt6.6121.win64_msvc2022_64/)
+
+In an **x64 Native Tools Command Prompt for VS 2022**, go to the cloned project and run the build. Substitute your Qt installation path if it differs.
+
+```bat
+py -3 build-windows.py --qt C:\Qt\6.12.1\msvc2022_64
+```
+
+Open `dist\RCad-windows-x64\RCad.exe` after the build completes. To run the portable ZIP on another Windows x64 machine, extract all of `dist\RCad-windows-x64.zip` and open `RCad.exe` inside its `RCad` folder. Keep the DLLs and resource folders alongside the executable. The Windows build is unsigned.
+
+### Apple Silicon macOS
+
+Install the Xcode Command Line Tools and install CMake, Ninja, and Qt with Homebrew.
+
+```sh
+xcode-select --install
+brew install cmake ninja qt
+```
+
+Build the app and open it in Finder or from Terminal.
+
+```sh
+./build-macos.sh && open dist/RCad.app
+```
+
+The build produces an ad-hoc-signed `dist/RCad.app`.
+
+## Connect Codex
 
 Node.js is required for the MCP bridge. The Codex CLI is required to register the bridge from RCad.
 
@@ -28,31 +63,7 @@ codex mcp add rcad -- (Get-Command node.exe).Source "$PWD/dist/RCad-windows-x64/
 codex mcp add rcad -- "$(command -v node)" "$PWD/dist/RCad.app/Contents/Resources/rcad-mcp.mjs"
 ```
 
-Use the actual path to the bridge if you moved the app after building it. The stdio bridge sends requests through a per-user directory, using Local AppData on Windows and a private temporary directory on macOS.
-
-## Build for Windows x64
-
-Install Visual Studio 2022 Build Tools with **Desktop development with C++**, the MSVC x64 toolset and redistributable build files, and a Windows SDK. Install Git, Python 3.12 or later, CMake, and Ninja. Install the **Qt 6.12.1 MSVC 2022 64-bit** kit with Qt 5 Compatibility. The kit includes Qt Tools, which supplies Qt Help and Qt UI Tools. [Qt kit downloads](https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121_msvc2022_64/qt.qt6.6121.win64_msvc2022_64/)
-
-From an **x64 Native Tools Command Prompt for VS 2022**, run:
-
-```bat
-py -3 build-windows.py --qt C:\Qt\6.12.1\msvc2022_64
-```
-
-The script fetches the revisions in [upstream.json](upstream.json), builds RCad, and packages `dist\RCad-windows-x64\RCad.exe` and `dist\RCad-windows-x64.zip` with Qt and the Visual C++ runtime DLLs. Use `--checkouts C:\path\to\cad` to build from local copies containing those revisions. The Windows build is unsigned. [Qt deployment documentation](https://doc.qt.io/qt-6.12/windows-deployment.html)
-
-The [Windows x64 workflow](.github/workflows/windows.yml) builds the ZIP, smoke-tests the packaged executable, and uploads it as a CI artifact.
-
-## Build for Apple Silicon macOS
-
-Install the Xcode Command Line Tools and run `brew install cmake ninja qt`. Clone [qcad](https://github.com/qcad/qcad), [qtjsapi](https://github.com/qcad/qtjsapi), and [qcadjsapi](https://github.com/qcad/qcadjsapi) as siblings under `../cad`, then check out the revisions in [upstream.json](upstream.json).
-
-```sh
-./build-macos.sh
-```
-
-Pass the checkout directory as the first argument if it is elsewhere. The build uses a private source copy under `.build/source` and produces an ad-hoc-signed `dist/RCad.app`.
+Use the actual path to the bridge if you extracted the Windows ZIP or moved the app. The stdio bridge sends requests through a per-user directory, using Local AppData on Windows and a private temporary directory on macOS.
 
 ## Smoke test the packaged app
 

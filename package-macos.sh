@@ -12,6 +12,7 @@ test -f "$source_dir/plugins/libqcadjsapi.dylib"
 test -f "$source_release/libqtjsapi.dylib"
 brew_prefix="$(brew --prefix)"
 
+mkdir -p "$(dirname "$output")"
 output_parent="$(cd "$(dirname "$output")" && pwd)"
 stage="$(mktemp -d "$output_parent/.rcad-stage.XXXXXXXX")"
 cleanup() {
