@@ -48,6 +48,16 @@ On first launch, RCad lets you set the defaults for new drawings.
 
 ![RCad first-launch dialog for choosing the language, units, paper size, decimal format, and background color](assets/screenshots/first-start-macos.png)
 
+## Insert library assets
+
+Browse the thumbnails in the **Asset Library** sidebar. If the panel is closed, reopen it with **Library → Browse Assets**.
+
+- **Import Assets** copies DXF and SVG files into **My assets**, where they remain available after you restart RCad.
+- **Delete Asset** removes the selected copy from **My assets**. The original file and any blocks already placed in drawings are kept.
+- **Link Folder** lets you browse a folder and its subfolders in place.
+
+Select a thumbnail and click **Insert into Drawing**, then click on the canvas to place the block. The insertion toolbar lets you adjust the scale and rotation. Press **Esc** when you finish placing copies.
+
 ## Connect Codex
 
 Node.js is required for the MCP bridge. The Codex CLI is required to register the bridge from RCad.

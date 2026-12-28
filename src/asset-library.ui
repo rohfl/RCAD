@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RCadAssetLibrary</class>
+ <widget class="QWidget" name="RCadAssetLibrary">
+  <layout class="QVBoxLayout" name="LibraryLayout">
+   <item>
+    <layout class="QHBoxLayout" name="SourceLayout" stretch="1,0">
+     <item>
+      <widget class="QComboBox" name="RCadAssetSource">
+       <property name="accessibleName"><string>Library source</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="RCadChooseAssetFolder">
+       <property name="text"><string>Link Folder…</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="RCadAssetSearch">
+     <property name="accessibleName"><string>Search assets</string></property>
+     <property name="placeholderText"><string>Search assets</string></property>
+     <property name="clearButtonEnabled"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QListWidget" name="RCadAssetList">
+     <property name="minimumSize"><size><width>242</width><height>132</height></size></property>
+     <property name="accessibleName"><string>Asset thumbnails</string></property>
+     <property name="viewMode"><enum>QListView::IconMode</enum></property>
+     <property name="movement"><enum>QListView::Static</enum></property>
+     <property name="resizeMode"><enum>QListView::Adjust</enum></property>
+     <property name="uniformItemSizes"><bool>true</bool></property>
+     <property name="wordWrap"><bool>true</bool></property>
+     <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+     <property name="verticalScrollMode"><enum>QAbstractItemView::ScrollPerPixel</enum></property>
+     <property name="gridSize"><size><width>118</width><height>112</height></size></property>
+     <property name="iconSize"><size><width>112</width><height>76</height></size></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="RCadAssetStatus">
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="ManageLayout">
+     <item>
+      <widget class="QPushButton" name="RCadImportAssets">
+       <property name="text"><string>Import Assets…</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="RCadDeleteAsset">
+       <property name="text"><string>Delete Asset</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QPushButton" name="RCadInsertAsset">
+     <property name="text"><string>Insert into Drawing</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

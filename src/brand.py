@@ -43,6 +43,9 @@ elif sys.argv[1] == 'scripts':
     var i;'''),
         ('RSettings.setApplicationNameOverride("QCAD3");', 'RSettings.setApplicationNameOverride("RCad");'),
         ('RSettings.getBoolValue("Startup/EnableSplashScreen", true)', 'RSettings.getBoolValue("Startup/EnableSplashScreen", false)'),
+        ('    setUpDragAndDrop(appWin);', '''    setUpDragAndDrop(appWin);
+    include("scripts/RCad/asset-library.js");
+    rcadInstallAssetLibrary(appWin);'''),
         ('    // execute scripts given on command line:\n    execScripts(args);', '''    include("scripts/RCad/desktop-mcp.js");
     rcadInstallMcp(appWin);
 
@@ -107,7 +110,7 @@ elif sys.argv[1] == 'scripts':
     if (scripts / 'doc/qcad_icon.png').exists():
         shutil.copyfile(project / 'assets/RCad.png', scripts / 'doc/qcad_icon.png')
     (scripts / 'RCad').mkdir(exist_ok=True)
-    for name in ['desktop-mcp.js', 'drawing.js']:
+    for name in ['asset-library.js', 'asset-library.ui', 'desktop-mcp.js', 'drawing.js']:
         shutil.copyfile(project / 'src' / name, scripts / 'RCad' / name)
 else:
     raise SystemExit('Expected native or scripts.')
