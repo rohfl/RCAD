@@ -95,7 +95,7 @@ def copy_resources(source, destination):
     for name in LICENSE_FILES:
         shutil.copyfile(source / name, destination / name)
     run(sys.executable, PROJECT / "src/brand.py", "scripts", destination)
-    shutil.copyfile(PROJECT / "LICENSE", destination / "RCad-LICENSE.txt")
+    shutil.copyfile(PROJECT / "LICENSE.md", destination / "RCad-LICENSE.txt")
     shutil.copyfile(PROJECT / "src/mcp.mjs", destination / "rcad-mcp.mjs")
     attribution = "\n".join(f"{name} https://github.com/qcad/{name}/tree/{rev}"
                             for name, rev in REVISIONS.items())

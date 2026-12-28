@@ -68,6 +68,6 @@ node tests/mcp-test.mjs dist/RCad.app/Contents/Resources/rcad-mcp.mjs dist/RCad.
 
 ## License and artwork
 
-RCad source changes are licensed under [GPL-3.0-or-later](LICENSE). Upstream and third-party materials retain their own notices and licenses. Packaged builds include the project license as `RCad-LICENSE.txt`, alongside upstream attribution and third-party notices.
+RCad source changes are licensed under [GPL-3.0-or-later](LICENSE.md). Upstream and third-party materials retain their own notices and licenses. Packaged builds include the project license as `RCad-LICENSE.txt`, alongside upstream attribution and third-party notices.
 
 The [RCad icon](assets/RCad.png) was generated using ImageGen. It depicts a mint drafting monogram on a graphite blueprint grid.

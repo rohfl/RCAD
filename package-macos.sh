@@ -48,7 +48,7 @@ if [ -L "$resources/$usage_link" ]; then
 fi
 python3 "$project/src/brand.py" scripts "$resources"
 cp -X "$source_dir"/{LICENSE.txt,gpl-3.0.txt,gpl-3.0-exceptions.txt,lgpl.txt,cc-by-3.0.txt} "$resources/"
-cp -X "$project/LICENSE" "$resources/RCad-LICENSE.txt"
+cp -X "$project/LICENSE.md" "$resources/RCad-LICENSE.txt"
 cp -X "$project/src/mcp.mjs" "$resources/rcad-mcp.mjs"
 
 {
