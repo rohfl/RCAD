@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Validate that the deployed Mach-O files resolve without build or Homebrew paths."""
 
 import re

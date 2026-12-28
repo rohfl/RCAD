@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 if (qApp.applicationName !== "RCad") {
     throw new Error("RCad did not load its branded startup scripts.");
 }

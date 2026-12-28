@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
 project="$(cd "$(dirname "$0")" && pwd)"
 checkouts="${1:-$(dirname "$project")/cad}"

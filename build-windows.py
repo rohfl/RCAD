@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Build and package RCad with the x64 MSVC developer environment."""
 
 import argparse
@@ -94,11 +95,15 @@ def copy_resources(source, destination):
     for name in LICENSE_FILES:
         shutil.copyfile(source / name, destination / name)
     run(sys.executable, PROJECT / "src/brand.py", "scripts", destination)
+    shutil.copyfile(PROJECT / "LICENSE", destination / "RCad-LICENSE.txt")
     shutil.copyfile(PROJECT / "src/mcp.mjs", destination / "rcad-mcp.mjs")
     attribution = "\n".join(f"{name} https://github.com/qcad/{name}/tree/{rev}"
                             for name, rev in REVISIONS.items())
     (destination / "Attribution.txt").write_text(
-        f"RCad is a fork of QCAD Community Edition.\n\n{attribution}\n", encoding="utf-8"
+        "RCad is a fork of QCAD Community Edition.\n"
+        "RCad code is licensed under GPL-3.0-or-later. See RCad-LICENSE.txt.\n"
+        "Upstream and third-party notices are described in LICENSE.txt.\n\n"
+        f"{attribution}\n", encoding="utf-8"
     )
 
 

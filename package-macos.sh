@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
 
 project="$(cd "$(dirname "$0")" && pwd)"
@@ -47,6 +48,7 @@ if [ -L "$resources/$usage_link" ]; then
 fi
 python3 "$project/src/brand.py" scripts "$resources"
 cp -X "$source_dir"/{LICENSE.txt,gpl-3.0.txt,gpl-3.0-exceptions.txt,lgpl.txt,cc-by-3.0.txt} "$resources/"
+cp -X "$project/LICENSE" "$resources/RCad-LICENSE.txt"
 cp -X "$project/src/mcp.mjs" "$resources/rcad-mcp.mjs"
 
 {
@@ -56,7 +58,8 @@ cp -X "$project/src/mcp.mjs" "$resources/rcad-mcp.mjs"
     if [ -f "$(dirname "$source_dir")/revisions.txt" ]; then
         cat "$(dirname "$source_dir")/revisions.txt"
     fi
-    printf '\nSee LICENSE.txt and the bundled license files for attribution and license terms.\n'
+    printf '\nRCad code is licensed under GPL-3.0-or-later. See RCad-LICENSE.txt.\n'
+    printf 'Upstream and third-party notices are described in LICENSE.txt.\n'
 } > "$resources/Attribution.txt"
 
 # Link the runtime and plug-ins that were built from the public source trees.

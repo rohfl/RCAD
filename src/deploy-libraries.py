@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Collect the macOS runtime dependency closure and rewrite its install names."""
 
 from collections import deque

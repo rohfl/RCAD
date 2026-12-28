@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Run as the startup script with an empty config directory and the offscreen platform.
 var probe = new QTimer(qApp);
 probe.timeout.connect(function() {

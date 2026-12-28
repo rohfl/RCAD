@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* RCad tools run on the CAD application's UI thread. */
 
 function rcadNumber(value, label) {

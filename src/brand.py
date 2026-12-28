@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Apply RCad branding to a private upstream source tree or app resources."""
 
 import shutil

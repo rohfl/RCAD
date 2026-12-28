@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Run in offscreen mode with an isolated configuration and temp directory.
 var window = RMainWindowQt.getMainWindow();
 var toolbar = window.findChild("RCadMcpToolBar");
