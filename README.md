@@ -2,6 +2,8 @@
 
 RCad is a desktop app for 2D drafting and DXF drawings. It is a fork of QCAD Community Edition with a local MCP integration for Codex. The application can inspect layers and geometry, measure lines and circles, add shapes, and move entities in the active drawing. Edits appear in RCad’s undo history.
 
+![RCad on macOS showing a dimensioned motor mounting plate, the layer list, and the MCP toolbar](assets/screenshots/workspace-macos.png)
+
 ## Build and run RCad
 
 Clone the repository and run the build for your platform from the project directory.
@@ -41,6 +43,10 @@ Build the app and open it in Finder or from Terminal.
 ```
 
 The build produces an ad-hoc-signed `dist/RCad.app`.
+
+On first launch, RCad lets you set the defaults for new drawings.
+
+![RCad first-launch dialog for choosing the language, units, paper size, decimal format, and background color](assets/screenshots/first-start-macos.png)
 
 ## Connect Codex
 
